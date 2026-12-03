@@ -1,129 +1,136 @@
+
 "use client";
 
 import { motion } from "framer-motion";
-import { 
-  LuCode, 
-  LuSmartphone, 
-  LuCloud, 
-  LuBrainCircuit, 
-  LuDatabase, 
-  LuPalette,
-  LuArrowRight
+import {
+  LuCode,
+  LuShoppingCart,
+  LuUserRound,
+  LuMonitor,
+  LuLayoutDashboard,
+  LuServer,
 } from "react-icons/lu";
 
 const services = [
   {
     icon: LuCode,
-    title: "Custom Web Application Development",
-    desc: "Robust, high-throughput SaaS platforms, microfrontends, and enterprise portals engineered with Next.js, React, and modular cloud architectures.",
-    tags: ["Next.js", "React", "Node.js", "Microservices"],
-    gradient: "from-cyan-500 to-blue-500"
+    title: "Web Application Development",
+    desc: "We build modern, scalable, and high-performance web applications tailored to your business needs, delivering seamless functionality and user experiences.",
   },
   {
-    icon: LuSmartphone,
-    title: "Cross-Platform Mobile Apps",
-    desc: "Native-grade iOS & Android applications tailored for high user retention, fluid 120 FPS animations, offline-first syncing, and biometrics.",
-    tags: ["React Native", "Flutter", "iOS", "Android"],
-    gradient: "from-blue-500 to-indigo-500"
+    icon: LuShoppingCart,
+    title: "E-Commerce Website Development",
+    desc: "We create powerful e-commerce websites with smooth shopping experiences, secure checkout systems, and easy product management to grow your online business.",
   },
   {
-    icon: LuBrainCircuit,
-    title: "AI & Machine Learning Solutions",
-    desc: "Integrating generative AI workflows, automated agentic pipelines, custom LLM fine-tuning, and intelligent vision systems into your core business.",
-    tags: ["LLMs", "RAG Systems", "Python", "Automation"],
-    gradient: "from-purple-500 to-pink-500"
+    icon: LuUserRound,
+    title: "Personal Portfolio Development",
+    desc: "We design elegant and professional portfolio websites that showcase your skills, projects, and achievements while building a strong personal brand online.",
   },
   {
-    icon: LuCloud,
-    title: "Cloud Infrastructure & DevOps",
-    desc: "Scalable Kubernetes clusters, automated CI/CD pipelines, zero-trust security postures, and cost-optimized cloud migrations on AWS, GCP & Azure.",
-    tags: ["AWS", "Docker", "Kubernetes", "Terraform"],
-    gradient: "from-emerald-500 to-teal-500"
+    icon: LuMonitor,
+    title: "Landing Page Development",
+    desc: "We develop visually engaging and conversion-focused landing pages that capture attention, communicate your message, and turn visitors into potential customers.",
   },
   {
-    icon: LuDatabase,
-    title: "Enterprise ERP & Govt Tech Systems",
-    desc: "Mission-critical, secure public sector databases, automated billing, inventory control, and supply chain ERP architectures inspired by Dream71's legacy.",
-    tags: ["PostgreSQL", "Enterprise Security", "GovTech", "ERP"],
-    gradient: "from-amber-500 to-orange-500"
+    icon: LuLayoutDashboard,
+    title: "Dashboard & Admin Panel Development",
+    desc: "We build intuitive and powerful admin dashboards that simplify business operations, manage data efficiently, and provide clear insights through organized interfaces.",
   },
   {
-    icon: LuPalette,
-    title: "UI/UX Engineering & Design Systems",
-    desc: "World-class human-centered design, atomic UI libraries, immersive user journeys, and prototypes tested for maximum conversion rates.",
-    tags: ["Figma", "Design Systems", "Prototyping", "User Research"],
-    gradient: "from-rose-500 to-red-500"
-  }
+    icon: LuServer,
+    title: "Backend & API Development",
+    desc: "We develop secure, reliable, and scalable backend systems with well-structured APIs to power your applications and ensure smooth data communication.",
+  },
 ];
 
 export default function Services() {
   return (
-    <section id="services" className="py-24 relative overflow-hidden bg-slate-950/60">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+    <section
+      id="services"
+      className="relative overflow-hidden bg-slate-950 py-20 sm:py-24"
+    >
+      {/* Background Glow */}
+      <div className="absolute top-20 left-1/4 w-72 h-72 bg-purple-600/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-10 right-1/4 w-72 h-72 bg-violet-500/10 rounded-full blur-[120px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold tracking-wider uppercase mb-4">
-            Our Core Competencies
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-400/10 border border-purple-300/20 text-purple-300 text-xs font-semibold tracking-wider uppercase mb-5">
+            Our Services
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
-            Comprehensive Digital Engineering Solutions
+
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+            Digital Solutions That Drive Your Business Forward
           </h2>
-          <p className="mt-4 text-slate-400 text-base sm:text-lg">
-            From visionary startups to large-scale enterprise organizations, we build software products that scale effortlessly.
+
+          <p className="mt-4 text-slate-400 text-sm sm:text-base lg:text-lg leading-relaxed">
+            From creative websites to powerful web applications, we deliver
+            innovative digital solutions that help your business grow.
           </p>
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 items-stretch">
+
           {services.map((item, idx) => {
             const Icon = item.icon;
+
             return (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="glass-card rounded-3xl p-8 flex flex-col justify-between group hover:-translate-y-2 transition-all duration-300 relative overflow-hidden"
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.5,
+                  delay: idx * 0.08,
+                }}
+                className="group relative h-full rounded-2xl p-[1px] overflow-hidden"
               >
-                {/* Ambient hover glow */}
-                <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${item.gradient} opacity-0 group-hover:opacity-15 blur-2xl transition-opacity duration-500`} />
+                {/* Animated Border */}
+                <div
+                  className="absolute inset-[-100%] opacity-40 group-hover:opacity-100 transition-opacity duration-500"
+                  style={{
+                    background:
+                      "conic-gradient(from 0deg, transparent 0deg, #a78bfa 90deg, transparent 180deg, #c084fc 270deg, transparent 360deg)",
+                    animation: "spin 5s linear infinite",
+                  }}
+                />
 
-                <div>
-                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-tr ${item.gradient} flex items-center justify-center text-white text-2xl shadow-lg mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                {/* Card */}
+                <div className="relative h-full min-h-[310px] sm:min-h-[340px] rounded-2xl bg-gradient-to-br from-[#171329] via-[#100d1e] to-[#0b0a13] px-6 py-8 sm:px-7 sm:py-9 flex flex-col items-center text-center overflow-hidden">
+
+                  {/* Hover Glow */}
+                  <div className="absolute -top-20 w-48 h-48 rounded-full bg-purple-500/10 blur-[70px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+                  {/* Icon */}
+                  <div className="relative z-10 w-16 h-16 rounded-2xl flex items-center justify-center bg-gradient-to-br from-purple-400/20 to-violet-600/10 border border-purple-300/20 text-purple-300 text-3xl mb-6 group-hover:scale-110 group-hover:border-purple-300/50 transition-all duration-300 shrink-0">
                     <Icon />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">
+
+                  {/* Title */}
+                  <h3 className="relative z-10 text-lg sm:text-xl font-bold text-white leading-snug min-h-[56px] flex items-center justify-center mb-4">
                     {item.title}
                   </h3>
-                  <p className="text-slate-400 text-sm leading-relaxed mb-6">
+
+                  {/* Description */}
+                  <p className="relative z-10 text-slate-400 text-sm leading-7">
                     {item.desc}
                   </p>
-                </div>
 
-                <div>
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {item.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/5"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  {/* Bottom Decorative Line */}
+                  <div className="mt-auto pt-7 w-full">
+                    <div className="w-12 h-[2px] mx-auto rounded-full bg-gradient-to-r from-purple-500 to-violet-300 opacity-40 group-hover:w-20 group-hover:opacity-100 transition-all duration-300" />
                   </div>
 
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 group-hover:text-cyan-300 transition-colors"
-                  >
-                    <span>Discuss Solution</span>
-                    <LuArrowRight className="group-hover:translate-x-1 transition-transform duration-200" />
-                  </a>
                 </div>
               </motion.div>
             );
           })}
+
         </div>
       </div>
     </section>
